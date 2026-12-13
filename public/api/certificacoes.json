@@ -1,0 +1,79 @@
+[
+  {
+    "tag": "CSS",
+    "title": "Learn Tailwind CSS",
+    "org": "Scrimba",
+    "date": "Emitida em nov. de 2026",
+    "extra": null
+  },
+  {
+    "tag": "React",
+    "title": "React Basics",
+    "org": "Meta",
+    "date": "Emitida em nov. de 2026",
+    "extra": null
+  },
+  {
+    "tag": "Python",
+    "title": "Desenvolvimento em Python",
+    "org": "Coursera",
+    "date": null,
+    "extra": null
+  },
+  {
+    "tag": "Python",
+    "title": "Data Collection and Processing with Python",
+    "org": "University of Michigan",
+    "date": "Emitida em out. de 2026",
+    "extra": null
+  },
+  {
+    "tag": "Web",
+    "title": "Desenvolvimento para Web",
+    "org": "Coursera",
+    "date": null,
+    "extra": null
+  },
+  {
+    "tag": "JavaScript",
+    "title": "JavaScript Basics",
+    "org": "University of California, Davis",
+    "date": "Emitida em out. de 2026",
+    "extra": null
+  },
+  {
+    "tag": "Web",
+    "title": "Introduction to HTML, CSS, & JavaScript",
+    "org": "IBM",
+    "date": "Emitida em out. de 2026",
+    "extra": null
+  },
+  {
+    "tag": "Python",
+    "title": "Python Basics",
+    "org": "University of Michigan",
+    "date": "Emitida em out. de 2026",
+    "extra": null
+  },
+  {
+    "tag": "UX/UI",
+    "title": "Create High-Fidelity Designs and Prototypes in Figma",
+    "org": "Google",
+    "date": "Emitida em set. de 2026",
+    "extra": "Design voltado para o usuário, Prototipagem de interfaces de usuário"
+  },
+  {
+    "tag": "UX/UI",
+    "title": "Design de Experiência e Prototipação",
+    "org": "Coursera",
+    "date": null,
+    "extra": null
+  },
+  {
+    "tag": "UX/UI",
+    "title": "UX / UI: Fundamentos para o design de interface",
+    "org": "Universidade de São Paulo",
+    "date": null,
+    "extra": "Design voltado para o usuário, Prototipagem de interfaces de usuário"
+  }
+]
