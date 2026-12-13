@@ -1,6 +1,6 @@
 # Portfólio de Clayverth Escorcio
 
-Entrega parcial do projeto final de React. A adaptação reaproveita o portfólio existente, incluindo os textos, as imagens, a navegação por pastas, a roleta de projetos e o currículo.
+Entrega parcial do projeto final de React, incluindo os textos, as imagens, a navegação por pastas, a roleta de projetos e o currículo.
 
 - [Repositório no GitHub](https://github.com/Clay-hush/Portfolio)
 - [Branch da entrega](https://github.com/Clay-hush/Portfolio/tree/entrega-parcial-react)
@@ -12,17 +12,6 @@ Entrega parcial do projeto final de React. A adaptação reaproveita o portfóli
 3. Carregar as certificações na página Formação por uma requisição HTTP, validar os dados e tratar falhas.
 4. Alternar entre tema claro e escuro em qualquer página e manter a preferência ao recarregar.
 5. Gerar a versão de produção para publicação estática. Novos projetos e conteúdos ficam para etapas futuras.
-
-## Como executar
-
-Use Node.js 20.19+ na série 20 ou Node.js 22.12+.
-
-```bash
-npm ci
-npm run dev
-```
-
-Use `npm run build` para gerar a pasta `dist/` e `npm run preview` para conferir a versão de produção localmente. O roteamento por hash permite abrir uma seção diretamente em hospedagem estática. A publicação deve servir o conteúdo de `dist/`.
 
 ## Estrutura
 
