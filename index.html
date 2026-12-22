@@ -455,7 +455,8 @@ html{scroll-behavior:auto}
     };
     const projects = ["Site IOA/ITC", "StudyFlow", "OrganizeAqui"].map((title) => {
       const project = PROJ.find((entry) => entry.title === title);
-      return { title, desc: project.desc, link: project.link, tags: project.tags, ...options[title] };
+      const tags = ["HTML", "CSS", "JavaScript", "Vercel"];
+      return { title, desc: project.desc, link: project.link, tags, ...options[title] };
     });
     projects.push({
       title: "Portfolio",
