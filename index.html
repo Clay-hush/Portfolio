@@ -269,6 +269,21 @@ html{scroll-behavior:auto}
 @media(max-width:520px){.file-main nav.section-reel{gap:4px}.section-reel-arrow,.section-reel .file-path{gap:4px;padding-inline:4px;font-size:11px}.section-reel .file-path .folder-icon{display:none}}
 .project-title-logo-wide{position:relative;display:block;flex:0 0 60px;width:60px;height:30px;border-radius:7px;background:#fff;overflow:hidden}
 .project-title-logo-wide img{position:absolute;top:50%;left:50%;width:84px;max-width:none;height:auto;margin:0;border-radius:0;transform:translate(-50%,-50%)}
+
+.featured-project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.featured-project { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid #30363d; border-radius: 14px; background: #0d1117; }
+.featured-preview { display: block; aspect-ratio: 4 / 3; background: #0d1117; }
+.featured-preview img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.featured-copy { display: flex; flex: 1; flex-direction: column; gap: 12px; padding: clamp(14px, 3vw, 22px); }
+.featured-copy h3 { margin: 0; color: #f0f6fc; font-size: 21px; }
+.featured-copy p { margin: 0; color: #c9d1d9; overflow-wrap: anywhere; }
+.featured-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.featured-tags li { padding: 2px 7px; border: 1px solid #30363d; border-radius: 5px; color: #d0d7de; background: #161b22; font-size: 12px; }
+.featured-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: auto; padding-top: 4px; }
+.featured-actions a { display: grid; place-items: center; min-height: 44px; padding: 7px; border: 1px solid #30363d; border-radius: 7px; background: #161b22; color: #f0f6fc; font-size: 13px; font-weight: 650; line-height: 1.2; text-align: center; overflow-wrap: anywhere; }
+.featured-actions a:hover { border-color: #79c0ff; }
+.featured-actions a:focus-visible, .featured-preview:focus-visible { outline: 2px solid #79c0ff; outline-offset: -3px; }
+@media (max-width: 640px) { .featured-project-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
@@ -422,57 +437,48 @@ html{scroll-behavior:auto}
     const rv = (d, c) => ({ className: c + " rv" + (on ? " on" : ""), style: { transitionDelay: (reduced ? 0 : d) + "ms" } });
     return /* @__PURE__ */ React.createElement("div", { className: "wrap hero" }, /* @__PURE__ */ React.createElement("div", { className: "hero-grid" }, /* @__PURE__ */ React.createElement("div", { id: "hero-react" }, /* @__PURE__ */ React.createElement(HeroTechnology, { active }), React.createElement(Name, { on }), React.createElement("p", { ...rv(150, "sub") }, "Estudante de ADS"), /* @__PURE__ */ /* @__PURE__ */ React.createElement("p", { ...rv(300, "role") }, "Desenvolvedor em formação"), /* @__PURE__ */ React.createElement("div", { ...rv(500, "btns") }, /* @__PURE__ */ React.createElement("a", { className: "btn p", href: "#projetos" }, "VER PROJETOS"), React.createElement("a", { className: "btn", href: SITE.gh, target: "_blank", rel: "noopener" }, "GITHUB"))), /* @__PURE__ */ React.createElement(Photo, { ...photo })));
   }
-  function ProjectScreenshot({ src, alt, caption, width, height }) {
-    const h = React.createElement;
-    const dialog = useRef(null);
-    return h("figure", { className: "project-preview" },
-      h("button", { type: "button", className: "capture-open", "aria-label": "Ampliar captura: " + caption,
-        "aria-haspopup": "dialog", onClick: () => dialog.current.showModal() },
-        h("img", { src, alt, width, height, loading: "lazy" }),
-        h("span", { className: "capture-hint", "aria-hidden": true }, "Ampliar")),
-      h("figcaption", null, caption),
-      h("dialog", { ref: dialog, className: "capture-dialog", "aria-label": caption,
-        onClick: (event) => { if (event.target === event.currentTarget) dialog.current.close(); },
-        onKeyDown: (event) => event.stopPropagation() },
-        h("form", { method: "dialog", className: "capture-toolbar" },
-          h("button", { className: "btn", autoFocus: true }, "Fechar")),
-        h("img", { src, alt, width, height, loading: "lazy" })));
-  }
-  function Case({ p }) {
-    return /* @__PURE__ */ React.createElement(Reveal, { className: "proj case" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("span", { className: "tag" }, "Estudo de caso"), /* @__PURE__ */ React.createElement("h3", { className: "pt project-title" }, React.createElement("img", { src: p.src, alt: "" }), p.title), /* @__PURE__ */ React.createElement("p", { className: "pd" }, p.desc), /* @__PURE__ */ React.createElement("div", { className: "label" }, "TECNOLOGIAS"), /* @__PURE__ */ React.createElement(Tags, { list: CASE.stack }), /* @__PURE__ */ React.createElement("div", { className: "label" }, "FUNCIONALIDADES"), /* @__PURE__ */ React.createElement("ul", { className: "f" }, CASE.features.map((d) => /* @__PURE__ */ React.createElement("li", { key: d }, d))), /* @__PURE__ */ React.createElement("div", { className: "btns m" }, /* @__PURE__ */ React.createElement("a", { className: "btn p", href: p.link, target: "_blank", rel: "noopener" }, "Ver online"))), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement(ProjectScreenshot, { src: p.screenshot, alt: "Gráfico semanal do StudyFlow com barras de tempo por dia e total de 5 horas e 5 minutos.", caption: "Tempo de estudo por dia, com dados de exemplo", width: 1280, height: 650 })));
-  }
-  function PCard({ p }) {
-    return /* @__PURE__ */ React.createElement(Reveal, { className: "proj pcard-row" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("h3", { className: p.screenshot || p.wideTitleLogo ? "pt project-title" : "pt" }, p.wideTitleLogo ? React.createElement("span", { className: "project-title-logo-wide" }, React.createElement("img", { src: p.src, alt: "" })) : p.screenshot && React.createElement("img", { src: p.src, alt: "" }), p.title), /* @__PURE__ */ React.createElement("p", { className: "pd" }, p.desc), p.bullets?.length ? React.createElement(React.Fragment, null, React.createElement("div", { className: "label" }, "FUNCIONALIDADES"), React.createElement("ul", { className: "f" }, p.bullets.map((b) => React.createElement("li", { key: b }, b)))) : null, p.tags?.length ? React.createElement(React.Fragment, null, React.createElement("div", { className: "label" }, "TECNOLOGIAS"), React.createElement(Tags, { list: p.tags })) : null, p.link ? /* @__PURE__ */ React.createElement("div", { className: "btns m" }, /* @__PURE__ */ React.createElement("a", { className: "btn p", href: p.link, target: "_blank", rel: "noopener" }, "Ver online")) : null), p.screenshot ? React.createElement(ProjectScreenshot, { src: p.screenshot, alt: "Biblioteca do OrganizeAqui com seis documentos fictícios, categorias, etiquetas e favoritos.", caption: "Biblioteca do OrganizeAqui com documentos fictícios", width: 1280, height: 980 }) : p.src ? /* @__PURE__ */ React.createElement("figure", { className: p.cls, style: p.style }, /* @__PURE__ */ React.createElement("img", { src: p.src, alt: p.alt })) : /* @__PURE__ */ React.createElement("figure", { className: "capa soon" }, /* @__PURE__ */ React.createElement("div", { className: "brandpanel" }, /* @__PURE__ */ React.createElement("b", null, p.title), /* @__PURE__ */ React.createElement("span", null, p.sub))));
-  }
   function Projects() {
     const h = React.createElement;
-    const [{ index, step }, setSelection] = useState({ index: 0, step: 1 });
-    const project = PROJ[index];
-    const move = (direction) => setSelection((state) => ({
-      index: (state.index + direction + PROJ.length) % PROJ.length, step: direction
-    }));
-    const select = (next) => setSelection((state) => next === state.index ? state : {
-      index: next, step: next > state.index ? 1 : -1
-    });
-    const keys = (event) => {
-      if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
-        event.preventDefault();
-        move(event.key === "ArrowLeft" ? -1 : 1);
+    const options = {
+      "Site IOA/ITC": {
+        code: "https://github.com/Clay-hush/IOA-ITC",
+        preview: "https://image.thum.io/get/width/700/crop/900/noanimate/https://outputs-neon-pi.vercel.app/"
+      },
+      StudyFlow: {
+        code: "https://github.com/Clay-hush/StudyFlow",
+        preview: "https://image.thum.io/get/width/700/crop/900/noanimate/https://studyflow1-six.vercel.app/login.html"
+      },
+      OrganizeAqui: {
+        code: "https://github.com/Clay-hush/OrganizeAqui",
+        preview: "https://image.thum.io/get/width/700/crop/900/noanimate/https://organizeaqui.vercel.app/"
       }
     };
+    const projects = ["Site IOA/ITC", "StudyFlow", "OrganizeAqui"].map((title) => {
+      const project = PROJ.find((entry) => entry.title === title);
+      return { title, desc: project.desc, link: project.link, tags: project.tags, ...options[title] };
+    });
+    projects.push({
+      title: "Portfolio",
+      desc: "Portfólio pessoal com projetos web, habilidades e formas de contato.",
+      link: "https://clay-hush.github.io/Portfolio/",
+      code: "https://github.com/Clay-hush/Portfolio",
+      preview: "https://raw.githubusercontent.com/Clay-hush/Clay-hush/main/assets/portfolio-card-preview.svg",
+      tags: ["HTML", "CSS", "JavaScript", "GitHub Pages"],
+      demoLabel: "Ver portfólio"
+    });
     return h(Sec, { id: "projetos", title: "Projetos" },
-      h("div", { className: "project-reel", role: "group", "aria-label": "Roleta de projetos", onKeyDown: keys },
-        h("div", { className: "reel-controls" },
-          h("button", { type: "button", className: "reel-arrow", "aria-label": "Projeto anterior", onClick: () => move(-1) }, "‹"),
-          h("div", { className: "reel-picks", role: "group", "aria-label": "Escolher projeto" },
-            PROJ.map((item, i) => h("button", { key: item.title, type: "button", "aria-pressed": i === index,
-              onClick: () => select(i) }, item.title))),
-          h("button", { type: "button", className: "reel-arrow", "aria-label": "Próximo projeto", onClick: () => move(1) }, "›")),
-        h("div", { className: "reel-stage" },
-          h("div", { key: project.title, className: "reel-slide",
-            style: { "--reel-offset": (step * 72) + "px", "--reel-angle": (step * 24) + "deg" } },
-            h(project.featured ? Case : PCard, { p: project }))),
-        h("div", { className: "reel-status", role: "status" }, (index + 1) + " de " + PROJ.length + " — " + project.title)));
+      h("div", { className: "featured-project-grid" },
+        projects.map((project) => h("article", { key: project.title, className: "featured-project" },
+          h("a", { className: "featured-preview", href: project.link, target: "_blank", rel: "noopener" },
+            h("img", { src: project.preview, alt: "Prévia de " + project.title, width: 700, height: 525, loading: "lazy" })),
+          h("div", { className: "featured-copy" },
+            h("h3", null, project.title),
+            h("p", null, project.desc),
+            h("ul", { className: "featured-tags", "aria-label": "Tecnologias" },
+              project.tags.map((label) => h("li", { key: label }, label))),
+            h("div", { className: "featured-actions" },
+              h("a", { href: project.code, target: "_blank", rel: "noopener", "aria-label": "Ver código de " + project.title }, "Ver código"),
+              h("a", { href: project.link, target: "_blank", rel: "noopener", "aria-label": (project.demoLabel || "Ver demonstração") + " de " + project.title }, project.demoLabel || "Ver demonstração")))))));
   }
   const Stack = () => /* @__PURE__ */ React.createElement(Sec, { id: "stack", title: "Habilidades", sub: "Linguagens, ferramentas e práticas que aplico nos projetos e desenvolvo nos estudos." }, /* @__PURE__ */ React.createElement("div", { className: "grid skills-grid" }, STACK.map((s, i) => /* @__PURE__ */ React.createElement(Reveal, { className: "card", key: s.title, delay: i % 3 * 90 }, /* @__PURE__ */ React.createElement("div", { className: "ico" }, s.ico), /* @__PURE__ */ React.createElement("h3", null, s.title), /* @__PURE__ */ React.createElement("p", null, s.text), /* @__PURE__ */ React.createElement("div", { className: "tagrow" }, /* @__PURE__ */ React.createElement(Tags, { list: s.tags }))))), /* @__PURE__ */ React.createElement(Reveal, { as: "h3", className: "sub3" }, "TECNOLOGIAS"), /* @__PURE__ */ React.createElement("div", { className: "grid techgrid" }, D.techs.map((t, i) => /* @__PURE__ */ React.createElement(Reveal, { className: "card tcard", key: t.name, delay: i * 60 }, /* @__PURE__ */ React.createElement("span", { dangerouslySetInnerHTML: { __html: t.svg } }), /* @__PURE__ */ React.createElement("h3", null, t.name)))));
   function Education() {
