@@ -4,7 +4,7 @@ Portfólio pessoal com projetos web, habilidades e formas de contato.
 
 [![Ver portfólio](https://img.shields.io/badge/Ver%20portf%C3%B3lio-161b22?style=for-the-badge)](https://clay-hush.github.io/Portfolio/)
 
-[![Prévia do portfólio de Clayverth Escorcio](https://image.thum.io/get/width/700/crop/900/noanimate/https://clay-hush.github.io/Portfolio/)](https://clay-hush.github.io/Portfolio/)
+[![Prévia do portfólio de Clayverth Escorcio](assets/portfolio-preview.svg)](https://clay-hush.github.io/Portfolio/)
 
 ## Tecnologias
 
